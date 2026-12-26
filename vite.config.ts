@@ -47,6 +47,7 @@ export default defineConfig(({ mode }) => {
       css: false,
       coverage: {
         provider: 'v8',
+        thresholds: { statements: 94, branches: 92, functions: 95, lines: 95 },
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/tests/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/vite-env.d.ts'],
       },

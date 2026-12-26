@@ -4,6 +4,10 @@ All notable changes are documented here. Format based on [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Changed
+
+- CI now checks V8 coverage thresholds for statements, branches, functions and lines.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
