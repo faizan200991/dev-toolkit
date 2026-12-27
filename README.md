@@ -75,8 +75,10 @@ Repository and site URLs live in [`site.config.json`](site.config.json) and can 
 
 ```bash
 npm run test            # unit + component tests
-npm run test:coverage   # with coverage
+npm run test:coverage   # enforce the same coverage thresholds as CI
 ```
+
+See the [coverage baseline and thresholds](docs/local-development.md#coverage-thresholds).
 
 Tests use Vitest and React Testing Library. Hash tests use reference digests verified against `sha256sum`, `sha384sum` and `sha512sum`.
 
