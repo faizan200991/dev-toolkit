@@ -9,7 +9,7 @@ Thanks for helping. Beginners are welcome; small, focused changes are the best k
 3. **Request assignment before starting.** Comment on the issue and wait for a maintainer to assign you. This avoids duplicated work.
 4. **Fork and clone** the repository, then `npm ci`.
 5. **Create a dedicated branch**, e.g. `feat/base64-tool` or `fix/json-error-column`.
-6. **Implement and test.** Add or update tests. Run `npm run lint`, `npm run typecheck`, `npm run test` and `npm run build` before pushing.
+6. **Implement and test.** Add or update tests. Run `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run test` and `npm run build` before pushing.
 7. **Submit a focused pull request** that solves one issue and fills in the template. Link the issue (`Closes #123`).
 8. **Respond to maintainer feedback.** Push follow-up commits to the same branch.
 
