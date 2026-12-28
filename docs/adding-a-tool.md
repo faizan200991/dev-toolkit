@@ -57,6 +57,7 @@ Add an entry to [`src/registry/tools.ts`](../src/registry/tools.ts):
 ```
 
 - `slug` must be on its own line (`slug: '...'`): the build reads it to generate the sitemap.
+- Add `/tools/<slug>` to the rewrites in `vercel.json` so the Vercel deployment serves the SPA for the tool route.
 - Pick an existing category, or add one in `src/registry/categories.ts`.
 - Remove the tool from the planned lists in `src/registry/roadmap.ts` and `ROADMAP.md`.
 

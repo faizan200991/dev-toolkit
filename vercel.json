@@ -5,7 +5,43 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/json-formatter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/url-encoder",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/text-case-converter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/colour-converter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tools/hash-generator",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contribute",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/privacy",
       "destination": "/index.html"
     }
   ],
