@@ -119,14 +119,14 @@ describe('pathological nesting', () => {
   });
 });
 
-
 describe('lossless whitespace transformations', () => {
   it('preserves large integers, precise decimals and exponent notation', () => {
     const input = '{"id":9007199254740993,"decimal":0.1234567890123456789,"big":1e400,"zero":-0}';
     expect(minifyJson(input)).toEqual({ ok: true, output: input });
     expect(formatJson(input)).toEqual({
       ok: true,
-      output: '{\n  "id": 9007199254740993,\n  "decimal": 0.1234567890123456789,\n  "big": 1e400,\n  "zero": -0\n}',
+      output:
+        '{\n  "id": 9007199254740993,\n  "decimal": 0.1234567890123456789,\n  "big": 1e400,\n  "zero": -0\n}',
     });
   });
 

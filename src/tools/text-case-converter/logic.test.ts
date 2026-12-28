@@ -132,7 +132,6 @@ describe('mixed-case input', () => {
   });
 });
 
-
 describe('new case options', () => {
   const byId = (id: string) => CASE_OPTIONS.find((option) => option.id === id)!.convert;
   it('converts PascalCase, CONSTANT_CASE and dot.case', () => {
