@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { axe } from 'vitest-axe';
 import { routes } from '@/App';
 import { TOOLS } from '@/registry';
 
@@ -177,5 +178,27 @@ describe('accessibility basics', () => {
     const external = document.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]');
     expect(external.length).toBeGreaterThan(0);
     for (const link of external) expect(link.rel).toContain('noopener');
+  });
+});
+
+describe('axe accessibility', () => {
+  const paths = routes.flatMap(({ children = [] }) =>
+    children.flatMap(({ index, path }) => {
+      if (index) return ['/'];
+      if (path === 'tools/:slug') return TOOLS.map((tool) => `/tools/${tool.slug}`);
+      if (path === '*') return ['/unknown-route'];
+      return path ? [`/${path}`] : [];
+    }),
+  );
+  const cases = paths.flatMap((path) =>
+    (['light', 'dark'] as const).map((theme) => ({ path, theme })),
+  );
+
+  it.each(cases)('has no axe violations on $path in $theme mode', async ({ path, theme }) => {
+    localStorage.setItem('devtoolkit-theme', theme);
+    renderAt(path);
+    await screen.findByRole('heading', { level: 1 });
+    expect(document.documentElement.classList.contains('dark')).toBe(theme === 'dark');
+    expect((await axe(document.body)).violations).toEqual([]);
   });
 });
