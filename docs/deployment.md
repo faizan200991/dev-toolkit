@@ -26,4 +26,6 @@ vercel --prod
 
 ## Routing
 
-`vercel.json` rewrites every path to `/index.html`, so refreshing or directly opening `/tools/json-formatter` works. Real files (assets, `sitemap.xml`, `robots.txt`) are served first. Unknown URLs render the in-app 404 page, but with an HTTP 200 status (a limitation of single-page apps).
+`vercel.json` rewrites each app route to `/index.html`, so refreshing or directly opening a supported page or `/tools/<slug>` works. Real files (assets, `sitemap.xml`, `robots.txt`) are served first. Paths not listed in the rewrites receive Vercel's native 404 response instead of the app shell.
+
+To check a deployment, run `curl -I https://<your-domain>/not-a-real-route` and confirm `404`, then run `curl -I https://<your-domain>/tools/json-formatter` and confirm `200`. When adding an app route or tool, add its path to `vercel.json`; `src/tests/vercel-routing.test.ts` checks that all registered app and tool routes are included.
