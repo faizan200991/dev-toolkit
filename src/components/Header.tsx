@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { REPO_URL, SITE_NAME } from '@/lib/config';
 import { GithubIcon } from './GithubIcon';
@@ -18,6 +18,19 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
 
   return (
     <header className="border-b border-zinc-200 dark:border-zinc-800">
@@ -56,6 +69,7 @@ export function Header() {
         <div className="flex items-center gap-2 sm:hidden">
           <ThemeToggle />
           <button
+            ref={toggleRef}
             type="button"
             className="btn btn-secondary !px-2"
             aria-expanded={open}

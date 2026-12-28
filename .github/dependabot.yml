@@ -1,22 +1,33 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: weekly
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+      timezone: 'UTC'
+    open-pull-requests-limit: 5
     groups:
-      npm-minor-patch:
-        applies-to: version-updates
+      npm-minor-and-patch:
+        patterns:
+          - '*'
         update-types:
-          - minor
-          - patch
-  - package-ecosystem: github-actions
-    directory: /
+          - 'minor'
+          - 'patch'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
     schedule:
-      interval: weekly
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+      timezone: 'UTC'
+    open-pull-requests-limit: 5
     groups:
-      github-actions-minor-patch:
-        applies-to: version-updates
+      github-actions-minor-and-patch:
+        patterns:
+          - '*'
         update-types:
-          - minor
-          - patch
+          - 'minor'
+          - 'patch'
